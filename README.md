@@ -97,11 +97,11 @@ The analysis follows a structured pipeline for record-linkage attack evaluation:
 | # | Stage | Purpose | Details |
 |----|-------|---------|---------|
 | 1️⃣ | **Data Preparation** | Segment and split the data | Segment data into fixed windows (e.g., 180 seconds), standardize features, generate genuine and impostor pairs, balance pairs |
-| 2️⃣ | **CNN Path** | Apply CNN to raw signals | Train a CNN model on raw temporal PPG data |
+| 2️⃣ | **CNN Path** | Apply CNN to raw signals | Train a CNN model on raw temporal PPG data (the Siamese Neural Network, SNN, in the paper; named `CNN` in rules and paths) |
 | 3️⃣ | **XGBoost Path** | Apply XGBoost to features | Train XGBoost model on time- and frequency-domain features |
 | 4️⃣ | **Model Training** | Train the models | CNN and XGBoost are trained independently on their respective inputs (raw signals or engineered features) |
 | 5️⃣ | **Test Evaluation** | Compute evaluation metrics | Compute confusion matrices and metrics at the session, window, and pair levels |
-| 6️⃣ | **Aggregate Metrics** | Combine results across folds | Merge CNN and XGBoost results, compute top-k accuracy |
+| 6️⃣ | **Aggregate Metrics** | Combine results across folds | Merge CNN and XGBoost results, compute Top-k accuracy with PPG only, attributes only, and attributes combined with PPG, also when datasets A and B are close or far in time; compute user-level 95% confidence intervals with a two-way bootstrap over users and runs |
 | 7️⃣ | **Final Output** | Generate outputs | Export results as CSV and LaTeX tables and generate visualization plots |
 
 ## Citation
