@@ -1,0 +1,32 @@
+name: PPGSignalsAsBiometricQuasiIdentifiers
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  # PyTorch (CUDA 12.1)
+  - pytorch=2.5
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.1
+  - dask
+  - pyarrow
+  - fastparquet
+  - matplotlib
+  - bokeh
+  - tqdm
+  - pywavelets
+  - pyyaml
+  - requests
+  - seaborn
+  - openpyxl
+  - pip
+  - pip:
+      - snakemake
+      - xgboost
+      - gitpython

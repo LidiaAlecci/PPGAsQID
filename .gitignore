@@ -1,0 +1,9 @@
+.snakemake
+data/
+models/
+__pycache__/
+logs/
+.DS_Store
+
+# Per-participant outcomes (dataset IDs): generated locally, not shared
+results/**/BVP_tops_per_participant*.csv

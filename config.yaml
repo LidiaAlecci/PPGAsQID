@@ -1,0 +1,54 @@
+# YAML Configuration
+
+# Device Configuration
+device: 'cuda:0'  # Device to use for processing; options include 'cpu', 'cuda:0', 'cuda:1', etc.
+# Paths to Data
+laureate_path: 'data/laureate'  # Path to the LAUREATE dataset
+dryad_path: 'data/Dryad/e4_raw/'  # Path to the DRYAD dataset
+dryad_survey_path: 'data/Dryad/e4_raw/SurveyResults.xlsx'  # Path to the SurveyResults.xlsx file
+
+# Static attributes to consider
+static_attributes_LAUREATE: ['smoking', 'english_level', 'exercise']
+static_attributes_Dryad: ['Stress level', 'Increased Workload']
+
+# Feature Extraction Options
+type_of_features:  
+  statistical: true  # Enable extraction of statistical features (e.g., mean, std)
+  frequency: true    # Enable extraction of frequency-domain features (e.g., FFT-based features)
+  wavelet: true      # Enable extraction of wavelet transform features (e.g., DWT coefficients)
+
+# Experiment Settings
+seeds: [42, 44]  # List of random seeds for reproducibility
+sampling_rate_E4_BVP: 64  # Sampling rate for E4 Blood Volume Pulse (BVP) sensor in Hz
+
+# Data Splitting
+# Ensure spacing between percentages is ≥0.2 to avoid overly similar pair counts across splits
+percentages_data: [1, 0.8, 0.6, 0.4]  # Data percentages for training splits
+overlaps: [1, 0.8, 0.6, 0.4, 0.2, 0]  # Overlap percentages for data windows
+
+# Tops to consider in the evaluation setup
+tops: [1, 2, 3, 5, 8, 10] # Top users
+
+# Training Hyperparameters
+epochs: {360: 60, 300: 60, 240: 60, 180: 75, 120: 100, 60: 100}  # Epoch count per window size
+batch_size: 128  # Batch size for training
+learning_rate: 0.000006  # Learning rate for optimizer
+embedding_dim: 512  # Dimensionality of the embedding layer
+weight_decay: 0.001  # Weight decay (L2 regularization) for optimizer
+
+# Event Selection
+select_events:  # List of event types to include in processing
+  - 'class'
+
+# Timezone for Data
+timezone: 'Europe/Zurich'  # Timezone to use for timestamp adjustments
+
+# Scoring Metrics
+dict_scoring: "{'Accuracy': accuracy_score, 'BA': balanced_accuracy_score, 'EER': calculate_eer, 'F1': f1_score, 'MCC': matthews_corrcoef, 'Kappa': cohen_kappa_score}"
+  # Dictionary of scoring functions for model evaluation
+
+# Data Chunking and Pairing
+size_chunk_pairs: 10000000  # Size for pairing chunk processing
+size_chunk_dataset: 100000  # Size for dataset chunk processing
+n_pairs: 2  # Number of pairs, adjusted by window size and divided by 10 to limit samples
+percentage_training: 0.8  # Percentage of data allocated for training

@@ -1,0 +1,2 @@
+Model,Window_size_sec,Standardization,Top_1,Top_2,Top_3,Top_5,Top_8,Top_10
+Static,180,not_standardized,0.6 ± 0.07,0.73 ± 0.1,0.83 ± 0.06,0.93 ± 0.04,1.0 ± 0.0,1.0 ± 0.0

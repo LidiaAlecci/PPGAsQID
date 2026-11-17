@@ -1,0 +1,2 @@
+Model,Window_size_sec,Standardization,Accuracy,BA,EER,F1,MCC,Kappa
+XGBoost,180,Yes,0.56 ± 0.02,0.57 ± 0.04,0.44 ± 0.03,0.66 ± 0.01,0.09 ± 0.04,0.06 ± 0.03

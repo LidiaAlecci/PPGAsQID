@@ -1,0 +1,2 @@
+Model,Window_size_sec,Standardization,Accuracy,BA,EER,F1,MCC,Kappa
+SNN,180,Yes,0.73 ± 0.04,0.58 ± 0.08,0.42 ± 0.07,0.8 ± 0.03,0.13 ± 0.11,0.12 ± 0.1

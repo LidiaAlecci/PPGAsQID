@@ -1,0 +1,2 @@
+Model,Window_size_sec,Standardization,Top_1,Top_2,Top_3,Top_5,Top_8,Top_10
+CNN,180,Yes,0.27 ± 0.04,0.44 ± 0.05,0.6 ± 0.05,0.65 ± 0.04,0.8 ± 0.06,0.91 ± 0.02
