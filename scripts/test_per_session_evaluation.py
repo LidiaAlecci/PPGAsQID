@@ -1,8 +1,8 @@
 """
 This script processes model predictions to compute accuracy metrics for identifying similar users.
 The script saves prediction results per session and per user pairs, and calculates top-k accuracy
-metrics based on predefined top thresholds and top percentages. The results are saved as CSV files
-for further analysis.
+metrics based on predefined top thresholds and per-user ranking positions. The results are saved
+as CSV files for further analysis.
 """
 
 import pandas as pd
@@ -27,15 +27,11 @@ standardization: str = 'Yes' if smk.wildcards.standardization == 'standardized' 
 sensor: str = smk.params.sensor  # Sensor type used for data collection
 # Model label written in the tops outputs (CNN rules do not set it)
 model_name: str = getattr(smk.params, 'model_name', 'CNN')
-# List of top percentages for accuracy calculations
-# tops_percentage: List[int] = smk.params.tops_percentage
 # Output path for session-level predictions
 predictions_per_session_path: str = smk.output.per_session
 # Output path for pair-level predictions
 predictions_per_pairs_path: str = smk.output.per_pairs
 tops_path: str = smk.output.tops  # Output path for top-k accuracy results
-# Output path for top-percentage accuracy results
-# tops_percentage_path: str = smk.output.tops_percentage
 # Output path for per-user top-ranking positions
 tops_per_user_path: str = smk.output.tops_per_user
 
@@ -86,7 +82,6 @@ for top in tops:
         most_similar_users: List[str] = df_user['user_2'].tolist()
         if user in most_similar_users:
             correct += 1
-    # top_acc[f'Top_{top} ({(top*100)//len(df["user_2"].unique())}\\%)'] = [correct / len(positive_users)]
     top_acc[f'Top_{top}'] = [correct / len(positive_users)]
 
 # Save top-k accuracy results
@@ -99,34 +94,6 @@ df_top['Sensor'] = sensor
 df_top['Fold_n'] = fold_n
 df_top['Seed_n'] = seed_n
 df_top.to_csv(tops_path, index=False)
-
-
-
-# Calculate top-percentage accuracy
-# top_percentage_acc: Dict[str, List[float]] = {}
-# for top_percentage in tops_percentage:
-#     correct = 0
-#     for user in positive_users:
-#         df_user = df[df['user_1'] == user]
-#         top = round(len(df_user) * top_percentage / 100)
-#         df_user = df_user.sort_values(
-#             by=['predicted', 'distance'], ascending=[False, True]).head(top)
-#         most_similar_users = df_user['user_2'].tolist()
-#         if user in most_similar_users:
-#             correct += 1
-#     top_percentage_acc[f'Top_{top_percentage}%'] = [
-#         correct / len(positive_users)]
-
-# # Save top-percentage accuracy results
-# df_top_percentage: pd.DataFrame = pd.DataFrame.from_dict(top_percentage_acc)
-# df_top_percentage['Window_size_sec'] = window_size_sec
-# df_top_percentage['Percentage_data'] = percentage_data
-# df_top_percentage['Standardization'] = standardization
-# df_top_percentage['Model'] = 'CNN'
-# df_top_percentage['Sensor'] = sensor
-# df_top_percentage['Fold_n'] = fold_n
-# df_top_percentage['Seed_n'] = seed_n
-# df_top_percentage.to_csv(tops_percentage_path, index=False)
 
 # Calculate per-user top ranking positions
 dict_user: Dict[str, List[int]] = {}

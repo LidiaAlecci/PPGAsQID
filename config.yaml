@@ -4,8 +4,8 @@
 device: 'cuda:0'  # Device to use for processing; options include 'cpu', 'cuda:0', 'cuda:1', etc.
 # Paths to Data
 laureate_path: 'data/laureate'  # Path to the LAUREATE dataset
-dryad_path: 'data/Dryad/e4_raw/'  # Path to the DRYAD dataset
-dryad_survey_path: 'data/Dryad/e4_raw/SurveyResults.xlsx'  # Path to the SurveyResults.xlsx file
+dryad_path: 'data/Dryad/Stress_dataset/'  # Folder with one subfolder per participant (Dryad dataset)
+dryad_survey_path: 'data/Dryad/SurveyResults.xlsx'  # Survey file distributed with the Dryad dataset
 
 # Static attributes to consider
 static_attributes_LAUREATE: ['smoking', 'english_level', 'exercise']

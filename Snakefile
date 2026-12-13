@@ -1106,7 +1106,7 @@ rule plot_tops_with_percentage_data:
     script: 'scripts/plot_performance_with_percentage_data.py'
 
 #### DRYAD DATASET ####
-# https://datadryad.org/stash/dataset/doi:10.5061/dryad.5hqbzkh6f
+# https://doi.org/10.5061/dryad.5hqbzkh6f
 # Rule to create attendance file for Dryad dataset
 rule create_attendance_file_Dryad:
     input: folder = dryad_path 

@@ -18,6 +18,11 @@ This repository contains the code used in the paper *Assessing Record Linkage Ri
 This project investigates the privacy risks of sharing physiological data by analyzing whether photoplethysmography (PPG) signals can act as biometric quasi-identifiers. It evaluates cross-dataset record-linkage attacks using machine learning methods on longitudinal wearable data, demonstrating that PPG signals, especially when combined with auxiliary attributes, can enable record linkage and significantly compromise anonymity in publicly released datasets.
 
 ## Installation
+> **Requirements:** the environments target Linux (x86-64) with an NVIDIA GPU and CUDA 12.1.
+> `exact_environment.yml` contains Linux-specific builds and installs only on linux-64.
+> On other systems, use `environment.yml` after removing `pytorch-cuda=12.1` and the `nvidia`
+> channel, and set `device: 'cpu'` in `config.yaml` (training the SNN on CPU is much slower).
+
 1. Clone the repository and move into it:
 ```bash
 git clone <repository-url>
@@ -50,14 +55,22 @@ cd <repository-folder>
    conda activate PPGSignalsAsBiometricQuasiIdentifiers
    ```
 
- ## Datasets
+## Datasets
 1. Download the datasets:
    1. **LAUREATE Dataset**:
       1. Request the LAUREATE dataset by contacting the first author of [2].
       2. Set the variable `laureate_path` in the config file to the path of the dataset folder.
    2. **Dryad Dataset**:
-      1. Go to [this link](https://datadryad.org/stash/dataset/doi:10.5061/dryad.5hqbzkh6f) and download the zip folder.
-      2. Unzip the folder, and copy the path to the folder `Stress_dataset` into the `config` file under the variable `dryad_path`.
+      1. Download `Stress_dataset.zip` and `SurveyResults.xlsx` from https://doi.org/10.5061/dryad.5hqbzkh6f.
+      2. Unzip `Stress_dataset.zip`. The pipeline expects one folder per participant, each with one subfolder per session containing the E4 files (if the sessions are provided as zip archives, extract them as well):
+         ```
+         Stress_dataset/
+         ├── 15/
+         │   ├── <session>/BVP.csv
+         │   └── ...
+         └── ...
+         ```
+      3. In `config.yaml`, set `dryad_path` to the `Stress_dataset` folder and `dryad_survey_path` to `SurveyResults.xlsx` (defaults: `data/Dryad/`).
 2. Device Configuration: Set the appropriate device for PyTorch operations in the `config` file by specifying the `device` variable.
 
 ## Usage
