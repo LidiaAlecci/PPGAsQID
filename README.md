@@ -25,8 +25,8 @@ This project investigates the privacy risks of sharing physiological data by ana
 
 1. Clone the repository and move into it:
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/LidiaAlecci/PPGAsQID.git
+cd PPGAsQID
 ```
 
 2. Install dependencies and create a new conda environment:
